@@ -1,4 +1,6 @@
 name: Türkçe Windows sürümü
+# Raise the number here and in SURUM for every build that is handed out.
+run-name: Happier Türkçe Windows 3. sürüm
 
 # Personal fork build: unsigned Windows installer with the Turkish locale.
 on:
@@ -21,6 +23,7 @@ jobs:
       run:
         shell: bash
     env:
+      SURUM: "3"
       HAPPIER_EMBEDDED_POLICY_ENV: production
       EXPO_UNSTABLE_WEB_MODAL: "1"
       EXPO_PUBLIC_HAPPIER_SERVER_URL: https://api.happier.dev
@@ -65,10 +68,16 @@ jobs:
             --build-version "${version}" \
             --tauri-target x86_64-pc-windows-msvc \
             --ui-dir apps/ui
+      - name: Name the installer after its Turkish release number
+        run: |
+          set -euo pipefail
+          mkdir -p dist/turkce
+          cp apps/ui/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*-setup.exe \
+            "dist/turkce/Happier-Turkce-${SURUM}-surum-kurulum.exe"
       - name: Upload installer
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: happier-turkce-windows
-          path: apps/ui/src-tauri/target/**/release/bundle/nsis/*.exe
+          name: Happier-Turkce-Windows-${{ env.SURUM }}-surum
+          path: dist/turkce/*.exe
           if-no-files-found: error
           retention-days: 30
