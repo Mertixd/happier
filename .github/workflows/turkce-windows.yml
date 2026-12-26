@@ -58,12 +58,13 @@ jobs:
         run: |
           set -euo pipefail
           version="$(node -p "require('./apps/ui/package.json').version")"
-          node scripts/pipeline/run.mjs tauri-build-updater-artifacts \
+          # Call the builder directly: the run.mjs release wrapper requires upstream's analytics and
+          # crash-report keys, which a personal fork build must not carry.
+          node scripts/pipeline/tauri/build-updater-artifacts.mjs \
             --environment production \
             --build-version "${version}" \
             --tauri-target x86_64-pc-windows-msvc \
-            --ui-dir apps/ui \
-            --secrets-source env
+            --ui-dir apps/ui
       - name: Upload installer
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
