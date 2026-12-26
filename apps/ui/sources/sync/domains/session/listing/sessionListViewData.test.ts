@@ -1,7 +1,8 @@
 import { applyWorkspaceDisplayToSessionListViewData } from '../organization/viewState';
 import { buildSessionOrganizationLabelKey } from '../organization/keys';
 import { resolveSessionWorkspacePresentation } from './sessionWorkspacePresentation';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { setPreferredLanguageFromSettings } from '@/text';
 import type { Machine, Session } from '@/sync/domains/state/storageTypes';
 import { applySessionFoldersToSessionListViewData, buildSessionListViewData, type SessionListViewItem } from './sessionListViewData';
 import { buildSessionListRenderableFromSession, didSessionListRenderableProjectGroupingFieldsChange, preserveSessionListRenderableStaleFields } from './sessionListRenderable';
@@ -54,6 +55,24 @@ function makeMachine(partial: Partial<Machine> & Pick<Machine, 'id'>): Machine {
 }
 
 describe('buildSessionListViewData', () => {
+    afterEach(() => {
+        setPreferredLanguageFromSettings(null);
+    });
+
+    it('titles the active and inactive sections in the preferred language', () => {
+        setPreferredLanguageFromSettings('tr');
+        const running = makeSession({ id: 'running', active: true, createdAt: 2 });
+        const ended = makeSession({ id: 'ended', active: false, createdAt: 1 });
+
+        const data = buildSessionListViewData({ running, ended }, {}, { groupInactiveSessionsByProject: true });
+
+        const titles = data
+            .filter((item) => item.type === 'header')
+            .filter((item) => item.headerKind === 'active' || item.headerKind === 'inactive')
+            .map((item) => item.title);
+        expect(titles).toEqual(['Etkin', 'Etkin olmayan']);
+    });
+
     function repositorySession(id: string, path: string, rootPath = '/repo', active = true, worktreePath = path): Session {
         const metadata = {
             machineId: 'm1', path, host: 'host', version: '0.0.0',

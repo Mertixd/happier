@@ -51,7 +51,7 @@ describe('buildDirectBrowseCandidatePresentation', () => {
 
         const screen = await renderScreen(React.createElement('View', null, subtitle));
         const textNodes = screen.findAllByType('Text');
-        expect(String(textNodes[1]?.props?.children)).toMatch(/\d+y ago/);
+        expect(String(textNodes[1]?.props?.children)).toBe('time.compactAgeAgo');
         expect(textNodes[1]?.props?.style).toEqual(expect.arrayContaining([expect.objectContaining({ color: '#666' })]));
         expect(String(textNodes[3]?.props?.children)).toBe('/Users/leeroy/Documents/Development/happier/dev');
         expect(textNodes[3]?.props?.style).toEqual(expect.arrayContaining([expect.objectContaining({ color: '#999' })]));

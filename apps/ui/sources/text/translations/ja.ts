@@ -2024,6 +2024,13 @@ export const ja: TranslationStructure = {
     minutesAgoShort: ({ count }: { count: number }) => `${count}分前`,
     hoursAgoShort: ({ count }: { count: number }) => `${count}時間前`,
     daysAgoShort: ({ count }: { count: number }) => `${count}日前`,
+    ageMinutesCompact: ({ count }: { count: number }) => `${count}分`,
+    ageHoursCompact: ({ count }: { count: number }) => `${count}時間`,
+    ageDaysCompact: ({ count }: { count: number }) => `${count}日`,
+    ageWeeksCompact: ({ count }: { count: number }) => `${count}週間`,
+    ageMonthsCompact: ({ count }: { count: number }) => `${count}か月`,
+    ageYearsCompact: ({ count }: { count: number }) => `${count}年`,
+    compactAgeAgo: ({ age }: { age: string }) => `${age}前`,
   },
 
   commandMenu: {
@@ -7314,6 +7321,9 @@ localTailscale: {
             created: 'Sort by created date',
             updated: 'Sort by last activity',
         },
+    activeSectionTitle: 'アクティブ',
+    inactiveSectionTitle: '非アクティブ',
+    pinnedSectionTitle: 'ピン留め',
     attentionSectionTitle: '確認が必要',
     reminders: {
       due: 'リマインダーの時間です',

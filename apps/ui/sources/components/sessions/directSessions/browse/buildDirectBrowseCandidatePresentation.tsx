@@ -58,7 +58,9 @@ function buildDirectBrowseCandidatePrimaryMeta(candidate: DirectBrowseCandidate)
     if (candidate.updatedAtMs > 0) {
         const shortRelativeTime = formatShortRelativeTime(candidate.updatedAtMs);
         if (shortRelativeTime) {
-            return shortRelativeTime === 'now' ? 'now' : `${shortRelativeTime} ago`;
+            return shortRelativeTime === t('time.nowShort')
+                ? shortRelativeTime
+                : t('time.compactAgeAgo', { age: shortRelativeTime });
         }
     }
 

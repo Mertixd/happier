@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { setPreferredLanguageFromSettings } from '@/text';
 import { formatShortRelativeTime, formatShortRelativeTimeAt } from './formatShortRelativeTime';
 
 const SECOND = 1000;
@@ -13,6 +14,7 @@ const NOW = new Date('2025-06-15T12:00:00.000Z').getTime();
 describe('formatShortRelativeTime', () => {
     afterEach(() => {
         vi.useRealTimers();
+        setPreferredLanguageFromSettings(null);
     });
 
     function setNow(time: number) {
@@ -24,6 +26,15 @@ describe('formatShortRelativeTime', () => {
         it('formats relative time from the supplied now timestamp without reading Date.now()', () => {
             setNow(NOW);
             expect(formatShortRelativeTimeAt(NOW - 6 * MINUTE, NOW + 4 * MINUTE)).toBe('10m');
+        });
+    });
+
+    describe('preferred language', () => {
+        it('uses the units of the preferred language for every range', () => {
+            setPreferredLanguageFromSettings('tr');
+            const ages = [30 * SECOND, 40 * MINUTE, 3 * HOUR, 2 * DAY, 2 * WEEK, 60 * DAY, 730 * DAY];
+            expect(ages.map((age) => formatShortRelativeTimeAt(NOW - age, NOW)))
+                .toEqual(['şimdi', '40dk', '3sa', '2g', '2hf', '2ay', '2y']);
         });
     });
 

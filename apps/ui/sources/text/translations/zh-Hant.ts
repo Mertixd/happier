@@ -2475,6 +2475,13 @@ const zhHantOverrides: DeepPartial<TranslationStructure> = {
         minutesAgoShort: ({ count }: { count: number }) => `${count}分鐘前`,
         hoursAgoShort: ({ count }: { count: number }) => `${count}小時前`,
         daysAgoShort: ({ count }: { count: number }) => `${count}天前`,
+        ageMinutesCompact: ({ count }: { count: number }) => `${count}分鐘`,
+        ageHoursCompact: ({ count }: { count: number }) => `${count}小時`,
+        ageDaysCompact: ({ count }: { count: number }) => `${count}天`,
+        ageWeeksCompact: ({ count }: { count: number }) => `${count}週`,
+        ageMonthsCompact: ({ count }: { count: number }) => `${count}個月`,
+        ageYearsCompact: ({ count }: { count: number }) => `${count}年`,
+        compactAgeAgo: ({ age }: { age: string }) => `${age}前`,
     },
 
     commandMenu: {
@@ -6090,6 +6097,9 @@ const zhHantOverrides: DeepPartial<TranslationStructure> = {
             created: 'Sort by created date',
             updated: 'Sort by last activity',
         },
+        activeSectionTitle: '活躍',
+        inactiveSectionTitle: '不活躍',
+        pinnedSectionTitle: '已釘選',
         attentionSectionTitle: '需要注意',
         reminders: {
             due: '提醒時間已到',

@@ -2110,7 +2110,7 @@ describe('SessionsList (native virtualization)', () => {
             );
             const initialData = initialList.props.data as Array<SessionListViewItem & { rowModel?: any }>;
             const initialExtraData = initialList.props.extraData;
-            expect(findSessionItem(screen, 'recent-row')?.props.rowModel?.activity.label).toBe('now');
+            expect(findSessionItem(screen, 'recent-row')?.props.rowModel?.activity.label).toBe('time.nowShort');
             expect(findSessionItem(screen, 'timeless-row')?.props.rowModel?.activity.label).toBe('');
 
             await act(async () => {
@@ -2124,7 +2124,7 @@ describe('SessionsList (native virtualization)', () => {
             const updatedData = updatedList.props.data as Array<SessionListViewItem & { rowModel?: any }>;
             expect(updatedList.props.extraData).toBe(initialExtraData);
             expect(updatedData).toBe(initialData);
-            expect(findSessionItem(screen, 'recent-row')?.props.rowModel?.activity.label).toBe('1m');
+            expect(findSessionItem(screen, 'recent-row')?.props.rowModel?.activity.label).toBe('time.ageMinutesCompact');
         } finally {
             vi.useRealTimers();
         }

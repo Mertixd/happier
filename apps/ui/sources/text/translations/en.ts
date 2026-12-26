@@ -1539,6 +1539,13 @@ export const en = {
         minutesAgoShort: ({ count }: { count: number }) => `${count}m ago`,
         hoursAgoShort: ({ count }: { count: number }) => `${count}h ago`,
         daysAgoShort: ({ count }: { count: number }) => `${count}d ago`,
+        ageMinutesCompact: ({ count }: { count: number }) => `${count}m`,
+        ageHoursCompact: ({ count }: { count: number }) => `${count}h`,
+        ageDaysCompact: ({ count }: { count: number }) => `${count}d`,
+        ageWeeksCompact: ({ count }: { count: number }) => `${count}w`,
+        ageMonthsCompact: ({ count }: { count: number }) => `${count}mo`,
+        ageYearsCompact: ({ count }: { count: number }) => `${count}y`,
+        compactAgeAgo: ({ age }: { age: string }) => `${age} ago`,
     },
 
     commandMenu: {
@@ -6705,6 +6712,9 @@ export const en = {
             created: 'Sort by created date',
             updated: 'Sort by last activity',
         },
+        activeSectionTitle: 'Active',
+        inactiveSectionTitle: 'Inactive',
+        pinnedSectionTitle: 'Pinned',
         attentionSectionTitle: 'Needs attention',
         reminders: {
             due: 'Reminder due',

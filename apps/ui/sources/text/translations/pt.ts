@@ -1749,6 +1749,13 @@ export const pt: TranslationStructure = {
     minutesAgoShort: ({ count }: { count: number }) => `há ${count}m`,
     hoursAgoShort: ({ count }: { count: number }) => `há ${count}h`,
     daysAgoShort: ({ count }: { count: number }) => `há ${count}d`,
+    ageMinutesCompact: ({ count }: { count: number }) => `${count}min`,
+    ageHoursCompact: ({ count }: { count: number }) => `${count}h`,
+    ageDaysCompact: ({ count }: { count: number }) => `${count}d`,
+    ageWeeksCompact: ({ count }: { count: number }) => `${count}sem`,
+    ageMonthsCompact: ({ count }: { count: number }) => `${count}mês`,
+    ageYearsCompact: ({ count }: { count: number }) => `${count}a`,
+    compactAgeAgo: ({ age }: { age: string }) => `há ${age}`,
   },
 
   commandMenu: {
@@ -7160,6 +7167,9 @@ export const pt: TranslationStructure = {
             created: 'Sort by created date',
             updated: 'Sort by last activity',
         },
+    activeSectionTitle: 'Ativas',
+    inactiveSectionTitle: 'Inativas',
+    pinnedSectionTitle: 'Fixadas',
     attentionSectionTitle: 'Precisa de atenção',
     reminders: {
       due: 'Lembrete pendente',

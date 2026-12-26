@@ -1679,6 +1679,13 @@ export const zhHans: TranslationStructure = {
     minutesAgoShort: ({ count }: { count: number }) => `${count}分钟前`,
     hoursAgoShort: ({ count }: { count: number }) => `${count}小时前`,
     daysAgoShort: ({ count }: { count: number }) => `${count}天前`,
+    ageMinutesCompact: ({ count }: { count: number }) => `${count}分钟`,
+    ageHoursCompact: ({ count }: { count: number }) => `${count}小时`,
+    ageDaysCompact: ({ count }: { count: number }) => `${count}天`,
+    ageWeeksCompact: ({ count }: { count: number }) => `${count}周`,
+    ageMonthsCompact: ({ count }: { count: number }) => `${count}个月`,
+    ageYearsCompact: ({ count }: { count: number }) => `${count}年`,
+    compactAgeAgo: ({ age }: { age: string }) => `${age}前`,
   },
 
   commandMenu: {
@@ -6842,6 +6849,9 @@ export const zhHans: TranslationStructure = {
             created: 'Sort by created date',
             updated: 'Sort by last activity',
         },
+    activeSectionTitle: '活跃',
+    inactiveSectionTitle: '不活跃',
+    pinnedSectionTitle: '已置顶',
     attentionSectionTitle: '需要注意',
     reminders: {
       due: '提醒时间已到',

@@ -5985,6 +5985,9 @@ export const ru: TranslationStructure = {
             created: 'Sort by created date',
             updated: 'Sort by last activity',
         },
+    activeSectionTitle: 'Активные',
+    inactiveSectionTitle: 'Неактивные',
+    pinnedSectionTitle: 'Закреплённые',
     attentionSectionTitle: 'Требует внимания',
     reminders: {
       due: 'Время напоминания',
@@ -6339,6 +6342,13 @@ export const ru: TranslationStructure = {
     minutesAgoShort: ({ count }: { count: number }) => `${count}м назад`,
     hoursAgoShort: ({ count }: { count: number }) => `${count}ч назад`,
     daysAgoShort: ({ count }: { count: number }) => `${count}д назад`,
+    ageMinutesCompact: ({ count }: { count: number }) => `${count}м`,
+    ageHoursCompact: ({ count }: { count: number }) => `${count}ч`,
+    ageDaysCompact: ({ count }: { count: number }) => `${count}д`,
+    ageWeeksCompact: ({ count }: { count: number }) => `${count}нед`,
+    ageMonthsCompact: ({ count }: { count: number }) => `${count}мес`,
+    ageYearsCompact: ({ count }: { count: number }) => `${count}г`,
+    compactAgeAgo: ({ age }: { age: string }) => `${age} назад`,
   },
 
   commandMenu: {

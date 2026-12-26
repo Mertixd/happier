@@ -1639,6 +1639,13 @@ export const ca: TranslationStructure = {
         minutesAgoShort: ({ count }: { count: number }) => `fa ${count}m`,
         hoursAgoShort: ({ count }: { count: number }) => `fa ${count}h`,
         daysAgoShort: ({ count }: { count: number }) => `fa ${count}d`,
+        ageMinutesCompact: ({ count }: { count: number }) => `${count}min`,
+        ageHoursCompact: ({ count }: { count: number }) => `${count}h`,
+        ageDaysCompact: ({ count }: { count: number }) => `${count}d`,
+        ageWeeksCompact: ({ count }: { count: number }) => `${count}set`,
+        ageMonthsCompact: ({ count }: { count: number }) => `${count}mes`,
+        ageYearsCompact: ({ count }: { count: number }) => `${count}a`,
+        compactAgeAgo: ({ age }: { age: string }) => `fa ${age}`,
     },
 
     commandMenu: {
@@ -6681,6 +6688,9 @@ deps: {
             created: 'Sort by created date',
             updated: 'Sort by last activity',
         },
+        activeSectionTitle: 'Actives',
+        inactiveSectionTitle: 'Inactives',
+        pinnedSectionTitle: 'Fixades',
         attentionSectionTitle: 'Requereix atenció',
         reminders: {
             due: 'Recordatori pendent',

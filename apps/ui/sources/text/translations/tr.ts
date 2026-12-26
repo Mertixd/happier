@@ -1541,6 +1541,13 @@ export const tr: TranslationStructure = {
         minutesAgoShort: ({ count }: { count: number }) => `${count}dk önce`,
         hoursAgoShort: ({ count }: { count: number }) => `${count}sa önce`,
         daysAgoShort: ({ count }: { count: number }) => `${count}g önce`,
+        ageMinutesCompact: ({ count }: { count: number }) => `${count}dk`,
+        ageHoursCompact: ({ count }: { count: number }) => `${count}sa`,
+        ageDaysCompact: ({ count }: { count: number }) => `${count}g`,
+        ageWeeksCompact: ({ count }: { count: number }) => `${count}hf`,
+        ageMonthsCompact: ({ count }: { count: number }) => `${count}ay`,
+        ageYearsCompact: ({ count }: { count: number }) => `${count}y`,
+        compactAgeAgo: ({ age }: { age: string }) => `${age} önce`,
     },
 
     commandMenu: {
@@ -6707,6 +6714,9 @@ export const tr: TranslationStructure = {
             created: 'Oluşturma tarihine göre sırala',
             updated: 'Son etkinliğe göre sırala',
         },
+        activeSectionTitle: 'Etkin',
+        inactiveSectionTitle: 'Etkin olmayan',
+        pinnedSectionTitle: 'Sabitlenen',
         attentionSectionTitle: 'İlgilenmen gerekiyor',
         reminders: {
             due: 'Hatırlatma zamanı geldi',

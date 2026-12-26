@@ -1542,6 +1542,13 @@ export const fr: TranslationStructure = {
         minutesAgoShort: ({ count }: { count: number }) => `${count} min`,
         hoursAgoShort: ({ count }: { count: number }) => `${count} h`,
         daysAgoShort: ({ count }: { count: number }) => `${count} j`,
+        ageMinutesCompact: ({ count }: { count: number }) => `${count}min`,
+        ageHoursCompact: ({ count }: { count: number }) => `${count}h`,
+        ageDaysCompact: ({ count }: { count: number }) => `${count}j`,
+        ageWeeksCompact: ({ count }: { count: number }) => `${count}sem`,
+        ageMonthsCompact: ({ count }: { count: number }) => `${count}mois`,
+        ageYearsCompact: ({ count }: { count: number }) => `${count}an`,
+        compactAgeAgo: ({ age }: { age: string }) => `il y a ${age}`,
     },
 
     commandMenu: {
@@ -6667,6 +6674,9 @@ export const fr: TranslationStructure = {
             created: 'Trier par date de création',
             updated: 'Trier par dernière activité',
         },
+        activeSectionTitle: 'Actives',
+        inactiveSectionTitle: 'Inactives',
+        pinnedSectionTitle: 'Épinglées',
         attentionSectionTitle: 'Nécessite ton attention',
         reminders: {
             due: 'Rappel en attente',
