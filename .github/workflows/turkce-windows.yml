@@ -1,6 +1,6 @@
 name: Türkçe Windows sürümü
 # Raise the number here and in SURUM for every build that is handed out.
-run-name: Happier Türkçe Windows 3. sürüm
+run-name: Happier Türkçe Windows 4. sürüm
 
 # Personal fork build: unsigned Windows installer with the Turkish locale.
 on:
@@ -23,7 +23,7 @@ jobs:
       run:
         shell: bash
     env:
-      SURUM: "3"
+      SURUM: "4"
       HAPPIER_EMBEDDED_POLICY_ENV: production
       EXPO_UNSTABLE_WEB_MODAL: "1"
       EXPO_PUBLIC_HAPPIER_SERVER_URL: https://api.happier.dev
